@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  /* Core Palette - Deep Vibrant Dark Mode */
+  --bg-primary: #05050f;
+  --bg-secondary: #0f0f1a;
+  --bg-tertiary: #1a1a2e;
+  
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1; /* Much brighter slate-300 */
+  --text-dim: #94a3b8; /* Brightened slate-400 */
+  
+  /* Accents - Vibrant Neon */
+  --accent-primary: #8b5cf6; /* Vibrant Violet */
+  --accent-secondary: #2dd4bf; /* Neon Teal */
+  --accent-warning: #f59e0b; /* Amber */
+  --accent-danger: #f43f5e; /* Rose */
+  --accent-glow: rgba(139, 92, 246, 0.4);
+  
+  /* Shadows & Borders */
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-highlight: rgba(255, 255, 255, 0.2);
+  --shadow-premium: 0 20px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(15, 15, 26, 0.5);
+  --glass-hover: rgba(26, 26, 46, 0.8);
+  
+  /* Sizing */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  
+  /* Animated Mesh Gradient Background */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.12), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(244, 63, 94, 0.08), transparent 45%);
+  background-attachment: fixed;
+  background-size: 200% 200%;
+  animation: bgPulse 20s ease infinite;
+}
+
+@keyframes bgPulse {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-premium);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+  background: var(--glass-hover);
+  border-color: var(--border-highlight);
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px var(--accent-glow) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.mono {
+  font-family: 'Fira Code', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 20px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+.math-glow {
+  text-shadow: 0 0 20px var(--accent-glow);
+}
